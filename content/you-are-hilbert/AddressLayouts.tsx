@@ -118,7 +118,7 @@ export function LineLayout() {
       width={visible}
       height={1}
       label="Numbers 1 to 18 on a single horizontal line. Only 1 to 8 fit inside the screen."
-      caption="Numbers on a single line. The screen is eight cells wide, so most of the line falls off the edge."
+      caption="A line of numbers that runs off the edge of the screen."
     >
       <Cells points={points} frameWidth={side} />
       <rect
@@ -141,7 +141,7 @@ export function SnakeLayout() {
       width={side}
       height={side}
       label="Numbers 1 to 64 wrapped in a snake pattern on an 8 by 8 grid. Numbers 17 to 32 form two long rows."
-      caption="The same line wrapped at the edge of the screen. 1 sits right above 16, and the run 17-32 is stretched across two full rows."
+      caption="The same line, wrapped when it reaches the edge of the screen."
     >
       <Cells points={points} />
     </Figure>
@@ -155,7 +155,7 @@ export function HilbertLayout() {
       width={side}
       height={side}
       label="Numbers 1 to 64 along a Hilbert curve on an 8 by 8 grid. Numbers 17 to 32 form one compact square."
-      caption="The same numbers along a Hilbert curve. Neighbouring numbers stay neighbours, and the run 17-32 fills one square."
+      caption="The same numbers on a Hilbert curve."
     >
       <Cells points={points} />
     </Figure>
@@ -190,10 +190,7 @@ export function HilbertOrders() {
           );
         })}
       </svg>
-      <figcaption>
-        The Hilbert curve at four levels of detail. Each level splits every square into four smaller squares that follow
-        the same pattern.
-      </figcaption>
+      <figcaption>A Hilbert curve at four different resolutions.</figcaption>
     </figure>
   );
 }
