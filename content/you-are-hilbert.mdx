@@ -3,7 +3,7 @@ title: You Are Hilbert
 projectTitle: You Are Hilbert
 projectUrl: https://you-are-hilbert.koenvangilst.nl/
 publishedAt: '2026-12-04'
-summary: Every IPv4 address on a Hilbert curve. Why a fractal is the best way to fit millions of numbered addresses into a single square, and still keep neighbours next to each other.
+summary: A visualization that shows you exactly where you are on the internet. It starts at your own IP address and zooms out until you see all 4.3 billion IPv4 addresses on a Hilbert curve.
 tags:
   - article
   - side-project
@@ -14,42 +14,34 @@ tags:
 
 import { HilbertLayout, HilbertOrders, LineLayout, SnakeLayout } from './you-are-hilbert/AddressLayouts'
 
-Imagine you want to visualize a large number of addresses, numbered from 1 all the way up to 4.3 billion, and you want them to fit inside a fixed area on a screen.
+[You Are Hilbert](https://you-are-hilbert.koenvangilst.nl/) is a visualization that shows you exactly where you are on the internet. It starts small on your own IP address, zooming out until you see all available 4.3 billion addresses.
 
-Normally when we show numbers, we start at 1 and draw a horizontal line. When the line reaches the edge of the screen, you wrap it back to the next row, and when it reaches the other end you wrap it again. You end up with a snake pattern that fills the screen.
+But how do you draw so many addresses on a two-dimensional screen? The obvious way would be to draw a line and wrap it when you reach the edge of the screen:
 
 <LineLayout />
 
 <SnakeLayout />
 
-The problem is that a run of numbers that belongs together, like a block of addresses, gets stretched out into long, thin rows. And numbers that are very different in value end up close together: if the screen is 600 addresses wide, then 1 sits right above 1200, and 2 sits right above 1199. That doesn't really make sense.
+The problem is that numbers that belong together, like 17 to 32, get stretched out over two long rows. And numbers that are very different in value end up close together: 1 sits right above 16.
 
-What you want instead is a pattern that fills a 2-dimensional space compactly, but keeps numbers that are close in value close together on the screen. That's where a [Hilbert curve](https://en.wikipedia.org/wiki/Hilbert_curve) comes in, named after the mathematician David Hilbert, who described it in 1891. If you draw the numbers along a Hilbert curve, you still use all of the space, but now numbers that are close to each other in value also end up close to each other on the screen.[^locality]
+A Hilbert curve solves this.[^hilbert] It still uses all of the space, while keeping numbers that are close in value close together on the screen:[^locality]
 
 <HilbertLayout />
 
-On a snake, numbers drift apart in a straight line, one cell for every step in value. On a Hilbert curve they stay in a small area. On a grid of 1024 by 1024, this is how far apart two numbers can end up on the screen:
+Now 17 to 32 form a square. That's why this curve is ideal for IP addresses: every address block ends up in its own square, and you can label it.[^squares] For instance a block of addresses of the American Department of Defense (DoD), a certain country, or a tech company like AWS.
 
-| Apart in value | Snake       | Hilbert        |
-| -------------- | ----------- | -------------- |
-| 7              | 7 cells     | 3 cells        |
-| 100            | 100 cells   | about 18 cells |
-| 1,000          | 1,000 cells | about 65 cells |
-
-This makes it an ideal way to visualize IP addresses. All the addresses of a certain address block end up in the same area, often in the same square.[^squares] So you can draw a block and label it. Some of them are owned by the American Department of Defense, some belong to a certain country, others to a tech company. The same idea works for IPv6 addresses; the curve just gets much bigger.
-
-A Hilbert curve is also a kind of fractal. Every square is made of four smaller squares that follow the same pattern, just rotated or mirrored.
+A Hilbert curve is also a kind of fractal. You can zoom out and draw it at a lower resolution, or zoom in anywhere and find Hilbert curves all the way down.
 
 <HilbertOrders />
 
-That's what makes my side project [You Are Hilbert](https://you-are-hilbert.koenvangilst.nl/) work: it starts zoomed in at the level of single addresses, where you can see where your own IP address is located. When you zoom out, it draws the Hilbert curve at a lower resolution. Each cell then holds a whole block of addresses, so you see the bigger picture: all the address blocks, and who they belong to.
-
-This project was built using Opus 5.5. Earlier models could draw a Hilbert curve, but never got the zooming right: the opening animation, where each curve gives way to a coarser one until you see the whole address space, and zooming back in anywhere to find Hilbert curves all the way down. Now AI models finally build this correctly and smoothly, and that's pretty cool.
+I thought that was pretty cool and I wanted to capture this with You Are Hilbert. The app stores all the IP addresses of its visitors and shows them as stars, turning this into a kind of internet star map.
 
 The map also includes the [IPv6 range](https://you-are-hilbert.koenvangilst.nl/?map=ipv6). That works too, but as you can see, it's still pretty empty. There aren't a lot of visits from IPv6 addresses, so apparently not many users are on IPv6 yet. I also added the original xkcd map that inspired this project.[^xkcd] You can switch between that one and my own in the settings.
 
+[^hilbert]: The [Hilbert curve](https://en.wikipedia.org/wiki/Hilbert_curve) is named after the mathematician [David Hilbert](https://en.wikipedia.org/wiki/David_Hilbert), who described it in 1891.
+
 [^locality]: The other direction doesn't always hold. Two addresses on either side of a border between big squares can be neighbours on the screen while being far apart in value. But two addresses that are close in value are never far apart on the screen.
 
-[^squares]: A Hilbert curve always fills a square with a side that is a power of two. IPv4 fits perfectly: its 4.3 billion addresses fill a grid of 65,536 by 65,536. A /8 block like 11.0.0.0/8 has 16.7 million addresses and becomes a neat square of 4,096 by 4,096. Blocks with an odd prefix length, like a /9, become rectangles of two squares side by side.
+[^squares]: All 4.3 billion IPv4 addresses fit in a square of 65,536 by 65,536. A block like 11.0.0.0/8, one of the DoD's, has 16.7 million addresses and becomes a square of 4,096 by 4,096.
 
 [^xkcd]: Randall Munroe drew a [hand-made map of the IPv4 internet](https://xkcd.com/195/) on a Hilbert curve for xkcd back in 2006.
