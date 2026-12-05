@@ -1,53 +1,34 @@
 import { Link } from '#/components/ui/Link';
 
-const footerLinks = [
-  {
-    href: 'https://bsky.app/profile/vnglst.bsky.social',
-    label: 'bluesky'
-  },
-  {
-    href: 'https://hachyderm.io/@vnglst',
-    label: 'mastodon'
-  },
-  {
-    href: 'https://github.com/vnglst',
-    label: 'github'
-  },
-  {
-    href: 'https://www.linkedin.com/in/vangilst/',
-    label: 'linkedin'
-  }
-];
-
 export function Footer() {
   const currentYear = new Date().getFullYear();
   const commitHash = import.meta.env.VITE_COMMIT_HASH as string | undefined;
-  const appVersion = import.meta.env.VITE_APP_VERSION as string | undefined;
+  // Local builds without git history report 'unknown'; link to the repository itself then.
+  const knownCommit = commitHash && commitHash !== 'unknown' ? commitHash : undefined;
+  const sourceUrl = `https://github.com/vnglst/koenvangilst.nl${knownCommit ? `/tree/${knownCommit}` : ''}`;
 
   return (
     <footer className="site-footer">
+      {/* The copyright links to the source of this build; the commit only shows on hover, but stays in the HTML for deploy checks. */}
+      <Link
+        variant="plain"
+        externalIndicator={false}
+        href={sourceUrl}
+        title={knownCommit ? `Source code, commit ${knownCommit.substring(0, 7)}` : 'Source code'}
+      >
+        © {currentYear} Koen van Gilst
+      </Link>
       <div className="site-footer-links">
-        {footerLinks.map(({ href, label }) => (
-          <Link key={href} href={href} variant="plain" externalIndicator={false}>
-            {label}
-          </Link>
-        ))}
-      </div>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <div>© {currentYear} Koen van Gilst</div>
-        <div className="">
-          v. {appVersion} |{' '}
-          <Link
-            variant="plain"
-            externalIndicator={false}
-            className="hover:underline"
-            href={`https://github.com/vnglst/koenvangilst.nl/tree/${commitHash}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {commitHash?.substring(0, 7) || 'no commit hash'}
-          </Link>
-        </div>
+        <Link href="/elsewhere" variant="plain">
+          Elsewhere
+        </Link>
+        {/* Plain anchors: the feeds are server routes, not pages for the client router. */}
+        <a href="/feed.xml" className="plain-link">
+          RSS
+        </a>
+        <a href="/atom.xml" className="plain-link">
+          Atom
+        </a>
       </div>
     </footer>
   );

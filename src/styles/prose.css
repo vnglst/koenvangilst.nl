@@ -172,14 +172,20 @@
   font-size: 13px;
   color: var(--muted);
 }
-/* The edit link closes the row on the right, in the same muted tone and baseline as the topics. */
+/* The edit link closes the row on the right: a small pencil in the muted tone of the topics. */
 .article-edit.plain-link {
-  /* Block padding keeps a 44px touch target without splitting the text into flex items. */
-  display: inline-block;
-  padding-block: 12px;
-  line-height: 20px;
+  /* A 44px touch target around the 16px icon; the negative margin keeps the icon flush with the column edge. */
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   margin-left: auto;
+  margin-right: -14px;
   color: var(--muted);
+}
+.article-edit-icon {
+  width: 16px;
+  height: 16px;
 }
 .article-edit.plain-link:hover {
   color: var(--accent);

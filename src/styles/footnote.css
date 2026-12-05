@@ -1,15 +1,24 @@
-/* Footnote markers: small raised numbers without brackets or underlines. */
-.prose [data-footnote-ref] {
-  margin-left: 0.1em;
-  padding-inline: 0.1em;
+/* Footnote markers: traditional symbols (* † ‡ §) in the accent colour, at text size rather than raised. */
+@counter-style footnote-symbols {
+  system: symbolic;
+  symbols: '*' '†' '‡' '§' '‖' '¶';
+  suffix: ' ';
+}
+.site-shell .prose [data-footnote-ref] {
+  margin-left: 0.05em;
+  padding-inline: 0.05em;
   color: var(--accent);
-  font-variant-numeric: tabular-nums;
+  font-weight: 600;
   text-decoration: none;
 }
-/* The one size reduction for markers; the link inside inherits it rather than shrinking again. */
+/* The one size reduction for other superscripts; footnote symbols shrink less, as they already sit high. */
 .prose sup {
   font-size: 0.75em;
   line-height: 0;
+}
+.prose sup:has(> [data-footnote-ref]) {
+  font-size: 0.8em;
+  vertical-align: baseline;
 }
 
 /* Notes section: labelled, smaller and set in a hanging list. */
@@ -33,13 +42,17 @@
   margin: 0;
   padding-left: 1.5em;
 }
+/* Only the notes list itself uses symbols; an ordered list inside a note keeps its numbers. */
+.site-shell .prose .footnotes > ol {
+  list-style: footnote-symbols;
+}
 .site-shell .prose .footnotes li {
   margin-block: 0 8px;
   padding-left: 0.25em;
 }
-.site-shell .prose .footnotes li::marker {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+.site-shell .prose .footnotes > ol > li::marker {
+  color: var(--accent);
+  font-weight: 600;
 }
 .site-shell .prose .footnotes p {
   margin-block: 0;
@@ -81,7 +94,7 @@
   .sidenote-number {
     margin-right: 0.15em;
     color: var(--accent);
-    font-variant-numeric: tabular-nums;
+    font-weight: 600;
   }
   .site-shell .prose .sidenote .content-link {
     color: inherit;

@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AtomDotxmlRouteImport } from './routes/atom[.]xml'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
+import { Route as ElsewhereRouteImport } from './routes/elsewhere'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as HealthRouteImport } from './routes/health'
 import { Route as LlmContextRouteImport } from './routes/llm-context'
@@ -33,9 +35,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AtomDotxmlRoute = AtomDotxmlRouteImport.update({
+  id: '/atom.xml',
+  path: '/atom.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DesignSystemRoute = DesignSystemRouteImport.update({
   id: '/design-system',
   path: '/design-system',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ElsewhereRoute = ElsewhereRouteImport.update({
+  id: '/elsewhere',
+  path: '/elsewhere',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
@@ -121,7 +133,9 @@ const LabPrognosis2100IndexRoute = LabPrognosis2100IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/atom.xml': typeof AtomDotxmlRoute
   '/design-system': typeof DesignSystemRoute
+  '/elsewhere': typeof ElsewhereRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/health': typeof HealthRoute
   '/llm-context': typeof LlmContextRoute
@@ -141,7 +155,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/atom.xml': typeof AtomDotxmlRoute
   '/design-system': typeof DesignSystemRoute
+  '/elsewhere': typeof ElsewhereRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/health': typeof HealthRoute
   '/llm-context': typeof LlmContextRoute
@@ -162,7 +178,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/atom.xml': typeof AtomDotxmlRoute
   '/design-system': typeof DesignSystemRoute
+  '/elsewhere': typeof ElsewhereRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/health': typeof HealthRoute
   '/llm-context': typeof LlmContextRoute
@@ -184,7 +202,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/atom.xml'
     | '/design-system'
+    | '/elsewhere'
     | '/feed.xml'
     | '/health'
     | '/llm-context'
@@ -204,7 +224,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/atom.xml'
     | '/design-system'
+    | '/elsewhere'
     | '/feed.xml'
     | '/health'
     | '/llm-context'
@@ -224,7 +246,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/atom.xml'
     | '/design-system'
+    | '/elsewhere'
     | '/feed.xml'
     | '/health'
     | '/llm-context'
@@ -245,7 +269,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AtomDotxmlRoute: typeof AtomDotxmlRoute
   DesignSystemRoute: typeof DesignSystemRoute
+  ElsewhereRoute: typeof ElsewhereRoute
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   HealthRoute: typeof HealthRoute
   LlmContextRoute: typeof LlmContextRoute
@@ -273,11 +299,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/atom.xml': {
+      id: '/atom.xml'
+      path: '/atom.xml'
+      fullPath: '/atom.xml'
+      preLoaderRoute: typeof AtomDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/design-system': {
       id: '/design-system'
       path: '/design-system'
       fullPath: '/design-system'
       preLoaderRoute: typeof DesignSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/elsewhere': {
+      id: '/elsewhere'
+      path: '/elsewhere'
+      fullPath: '/elsewhere'
+      preLoaderRoute: typeof ElsewhereRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/feed.xml': {
@@ -397,7 +437,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AtomDotxmlRoute: AtomDotxmlRoute,
   DesignSystemRoute: DesignSystemRoute,
+  ElsewhereRoute: ElsewhereRoute,
   FeedDotxmlRoute: FeedDotxmlRoute,
   HealthRoute: HealthRoute,
   LlmContextRoute: LlmContextRoute,

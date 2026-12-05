@@ -7,6 +7,7 @@ import { sluggify } from '#/lib/sluggify';
 import { Suspense } from 'react';
 
 import { Container } from '../layout/Container';
+import { Icon } from '../ui/Icon';
 import { Link } from '../ui/Link';
 import { TagLink } from '../ui/Tag';
 import { ArticleMetadata } from './ArticleMetadata';
@@ -64,8 +65,11 @@ export function MarkdownLayout({ post, Component, nextArticle }: Props) {
             href={`https://github.com/vnglst/koenvangilst.nl/edit/main/content/${slug}.mdx`}
             variant="plain"
             className="article-edit"
+            externalIndicator={false}
+            aria-label="Edit on GitHub"
+            title="Edit on GitHub"
           >
-            Edit on GitHub
+            <Icon icon="edit" className="article-edit-icon" />
           </Link>
         </footer>
         {nextArticle && (

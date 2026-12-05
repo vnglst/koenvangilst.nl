@@ -330,8 +330,7 @@ TanStack Router generates `src/routeTree.gen.ts` automatically — never edit th
 
 Injected at build time via `define` in `vite.config.ts`:
 
-- `import.meta.env.VITE_COMMIT_HASH` — git SHA (used in Footer)
-- `import.meta.env.VITE_APP_VERSION` — package.json version (used in Footer)
+- `import.meta.env.VITE_COMMIT_HASH` — git SHA (the footer's copyright links to the source at this commit)
 
 These are baked in at build time, not runtime env vars.
 
@@ -352,7 +351,7 @@ These are baked in at build time, not runtime env vars.
 
 ### Coolify Configuration
 
-Enable "Include Source Commit in Build" in Advanced settings to display commit hash in footer.
+Enable "Include Source Commit in Build" in Advanced settings so the footer's copyright links to the deployed commit.
 
 ### Build & Run Locally
 
@@ -440,13 +439,13 @@ docker stop koenvangilst-test && docker rm koenvangilst-test
 3. Commit the intended changes and push the deployment branch to origin. Coolify builds and deploys the website on Hetzner; deployment typically takes about five minutes.
 4. Verify these production endpoints after deployment:
 
-   | Endpoint                                                          | Expected result                                        |
-   | ----------------------------------------------------------------- | ------------------------------------------------------ |
-   | https://koenvangilst.nl                                           | 200 OK; footer commit hash matches the deployed commit |
-   | https://koenvangilst.nl/articles                                  | 200 OK; listing renders                                |
-   | https://koenvangilst.nl/articles/ai-and-the-future-of-engineering | 200 OK; article renders                                |
-   | https://koenvangilst.nl/feed.xml                                  | 200 OK; valid RSS XML                                  |
-   | https://koenvangilst.nl/health                                    | 200 OK; health check passes                            |
+   | Endpoint                                                          | Expected result                                    |
+   | ----------------------------------------------------------------- | -------------------------------------------------- |
+   | https://koenvangilst.nl                                           | 200 OK; footer source link has the deployed commit |
+   | https://koenvangilst.nl/articles                                  | 200 OK; listing renders                            |
+   | https://koenvangilst.nl/articles/ai-and-the-future-of-engineering | 200 OK; article renders                            |
+   | https://koenvangilst.nl/feed.xml                                  | 200 OK; valid RSS XML                              |
+   | https://koenvangilst.nl/health                                    | 200 OK; health check passes                        |
 
 If verification fails, inspect the deployment and application logs, fix the issue locally, repeat validation, and redeploy.
 

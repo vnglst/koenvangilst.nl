@@ -11,8 +11,8 @@ import rehypeCodeTitles from 'rehype-code-titles';
 import rehypePrismPlus from 'rehype-prism-plus';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
 import { remarkWordCount } from './src/lib/remark-word-count.ts';
+import { rehypeFootnoteSymbols } from './src/lib/rehype-footnote-symbols.ts';
 import { rehypeSidenotes } from './src/lib/rehype-sidenotes.ts';
 
 /** Reuse environment-independent MDX output across the client and SSR builds.
@@ -45,25 +45,13 @@ const commitHash = (() => {
   }
 })();
 
-const appVersion = (() => {
-  try {
-    const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as {
-      version?: string;
-    };
-    return pkg.version ?? '0.0.0';
-  } catch {
-    return '0.0.0';
-  }
-})();
-
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   server: {
     watch: process.platform === 'darwin' ? { usePolling: true, interval: 250 } : undefined
   },
   define: {
-    'import.meta.env.VITE_COMMIT_HASH': JSON.stringify(commitHash),
-    'import.meta.env.VITE_APP_VERSION': JSON.stringify(appVersion)
+    'import.meta.env.VITE_COMMIT_HASH': JSON.stringify(commitHash)
   },
   ssr: {
     external: ['@resvg/resvg-js'],
@@ -91,6 +79,7 @@ const config = defineConfig({
           rehypeCodeTitles,
           rehypePrismPlus,
           [rehypeAutolinkHeadings, { properties: { className: ['anchor'] } }],
+          rehypeFootnoteSymbols,
           rehypeSidenotes
         ]
       })

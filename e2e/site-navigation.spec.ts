@@ -51,14 +51,24 @@ for (const viewport of [
   { width: 390, height: 844 },
   { width: 768, height: 1024 },
   { width: 1440, height: 900 },
-  { width: 1280, height: 1400 }
+  { width: 1280, height: 1400 },
+  { width: 1920, height: 1200 }
 ]) {
-  test(`the About page keeps its footer below the fold at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+  test(`the footer stays below the fold on short pages at ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
+    // The shortest page as well: the footer stays below the fold however little content there is.
+    await page.goto('/elsewhere');
+    expect((await page.locator('.site-footer').boundingBox())!.y).toBeGreaterThanOrEqual(viewport.height);
+
     await page.goto('/');
     const footer = page.locator('.site-footer');
     expect((await footer.boundingBox())!.y).toBeGreaterThanOrEqual(viewport.height);
     await footer.scrollIntoViewIfNeeded();
-    await expect(footer.getByRole('link', { name: 'github' })).toBeVisible();
+    await expect(footer.getByRole('link', { name: 'RSS' })).toHaveAttribute('href', '/feed.xml');
+    await expect(footer.getByRole('link', { name: 'Atom' })).toHaveAttribute('href', '/atom.xml');
+    // Profiles have their own page, linked from the footer; Mastodon keeps rel="me" for verification.
+    await footer.getByRole('link', { name: 'Elsewhere' }).click();
+    await expect(page).toHaveURL(/\/elsewhere$/);
+    await expect(page.getByRole('link', { name: '@vnglst@hachyderm.io' })).toHaveAttribute('rel', /\bme\b/);
   });
 }

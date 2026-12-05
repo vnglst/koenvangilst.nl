@@ -296,6 +296,20 @@ h6 {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+/* Elsewhere: the feed note lines up with the links in the list above it. */
+.site-shell .elsewhere-note {
+  width: calc(100% - 116px);
+  margin: 4px 0 0 116px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+@media (max-width: 767px) {
+  .site-shell .elsewhere-note {
+    width: 100%;
+    margin-left: 0;
+  }
+}
 .site-footer {
   display: flex;
   justify-content: space-between;
@@ -307,14 +321,14 @@ h6 {
   font-size: 13px;
   line-height: 20px;
 }
-/* About page: keep the footer below the fold, so the first screen is only the introduction.
-   The content fills the screen below the shell's top margin (112px); the footer's own margin
-   then places it just past the bottom edge. */
-.site-shell-home .site-content {
+/* Keep the footer below the fold on every page, also short ones, so the first screen is only the content.
+   The content fills the screen below the shell's top margin (112px, or less on tablets); the footer's own
+   margin then places it just past the bottom edge. Pages without a footer keep their natural height. */
+.site-content:has(+ .site-footer) {
   min-height: calc(100svh - 112px);
 }
 @media (max-width: 767px) {
-  .site-shell-home .site-content {
+  .site-content:has(+ .site-footer) {
     min-height: 100svh;
   }
 }
@@ -951,7 +965,9 @@ html:has(.photo-viewer) {
     margin: 0 auto;
     padding: 0 24px 48px;
   }
-  .site-main {
+  /* Match the top bar: every layout uses the full single column, so this must outrank the per-layout caps above. */
+  .site-shell .site-main,
+  .site-shell:is(.site-shell-wide, .site-shell-reading, .site-shell-photography, .site-shell-art) .site-main {
     max-width: none;
   }
   .site-colophon {

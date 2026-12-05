@@ -61,6 +61,11 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         href: '/feed.xml'
       },
       {
+        rel: 'alternate',
+        type: 'application/atom+xml',
+        href: '/atom.xml'
+      },
+      {
         rel: 'icon',
         href: '/static/favicons/favicon-32x32.png',
         sizes: '32x32'
