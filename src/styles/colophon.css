@@ -1,5 +1,8 @@
 /* Familiar, refined: the original portrait, blue marker and readable column. */
 @import './tokens.css';
+html {
+  background-color: var(--page);
+}
 body {
   background: var(--page);
   background-image: url('/static/images/page-grain.svg');

@@ -94,7 +94,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang="en" suppressHydrationWarning className="h-full min-w-[320px] font-sans">
       <head>
         <meta name="color-scheme" content="light dark" suppressHydrationWarning />
-        <meta name="theme-color" content="#020617" suppressHydrationWarning />
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" suppressHydrationWarning />
+        <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" suppressHydrationWarning />
         <HeadContent />
       </head>
       <body className="antialiased">
@@ -116,7 +117,21 @@ function RootDocument({ children }: { children: React.ReactNode }) {
               document.documentElement.classList.toggle('dark', isDark);
               document.documentElement.classList.toggle('light', preferredTheme === 'light');
               document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', preferredTheme === 'light' ? 'light only' : preferredTheme === 'dark' ? 'dark' : 'light dark');
-              document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#020617' : '#ffffff');
+              const themeColorMetas = document.querySelectorAll('meta[name="theme-color"]');
+              if (themeColorMetas.length === 2) {
+                const [lightMeta, darkMeta] = themeColorMetas;
+                if (preferredTheme === 'light') {
+                  lightMeta.setAttribute('content', '#ffffff');
+                  lightMeta.setAttribute('media', 'all');
+                  darkMeta.setAttribute('content', '#ffffff');
+                  darkMeta.setAttribute('media', 'not all');
+                } else if (preferredTheme === 'dark') {
+                  lightMeta.setAttribute('content', '#020617');
+                  lightMeta.setAttribute('media', 'not all');
+                  darkMeta.setAttribute('content', '#020617');
+                  darkMeta.setAttribute('media', 'all');
+                }
+              }
             `
           }}
         />
