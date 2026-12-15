@@ -26,6 +26,9 @@ function applyTheme(theme: Theme) {
   const resolvedTheme = resolveTheme(theme);
   if (typeof window !== 'undefined') {
     document.documentElement.classList.toggle('dark', resolvedTheme === Theme.Dark);
+    document.documentElement.classList.toggle('light', theme === Theme.Light);
+    const colorScheme = theme === Theme.Light ? 'light only' : theme === Theme.Dark ? 'dark' : 'light dark';
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', colorScheme);
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', resolvedTheme === Theme.Dark ? '#020617' : '#ffffff');

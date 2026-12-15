@@ -93,6 +93,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className="h-full min-w-[320px] font-sans">
       <head>
+        <meta name="color-scheme" content="light dark" suppressHydrationWarning />
         <meta name="theme-color" content="#020617" suppressHydrationWarning />
         <HeadContent />
       </head>
@@ -107,10 +108,15 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           dangerouslySetInnerHTML={{
             __html: `
               let preferredTheme = 'system';
-              try { preferredTheme = localStorage.getItem('theme') || 'system'; } catch {}
-              const isDark = preferredTheme === 'dark' || (preferredTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+              try {
+                const stored = localStorage.getItem('theme');
+                if (stored === 'light' || stored === 'dark') preferredTheme = stored;
+              } catch {}
+              const isDark = preferredTheme === 'dark' || (preferredTheme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
               document.documentElement.classList.toggle('dark', isDark);
-
+              document.documentElement.classList.toggle('light', preferredTheme === 'light');
+              document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', preferredTheme === 'light' ? 'light only' : preferredTheme === 'dark' ? 'dark' : 'light dark');
+              document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#020617' : '#ffffff');
             `
           }}
         />
