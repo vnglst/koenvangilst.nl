@@ -29,26 +29,16 @@ function applyTheme(theme: Theme) {
     document.documentElement.classList.toggle('light', theme === Theme.Light);
     const colorScheme = theme === Theme.Light ? 'light only' : theme === Theme.Dark ? 'dark' : 'light dark';
     document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', colorScheme);
-    const themeColorMetas = document.querySelectorAll('meta[name="theme-color"]');
-    if (themeColorMetas.length === 2) {
-      const [lightMeta, darkMeta] = themeColorMetas;
-      if (theme === Theme.Light) {
-        lightMeta.setAttribute('content', '#ffffff');
-        lightMeta.setAttribute('media', 'all');
-        darkMeta.setAttribute('content', '#ffffff');
-        darkMeta.setAttribute('media', 'not all');
-      } else if (theme === Theme.Dark) {
-        lightMeta.setAttribute('content', '#020617');
-        lightMeta.setAttribute('media', 'not all');
-        darkMeta.setAttribute('content', '#020617');
-        darkMeta.setAttribute('media', 'all');
-      } else {
-        lightMeta.setAttribute('content', '#ffffff');
-        lightMeta.setAttribute('media', '(prefers-color-scheme: light)');
-        darkMeta.setAttribute('content', '#020617');
-        darkMeta.setAttribute('media', '(prefers-color-scheme: dark)');
-      }
-    }
+    // Two media-scoped tags (light, dark); explicit themes pin both to the same color.
+    const themeColors =
+      theme === Theme.System
+        ? ['#ffffff', '#020617']
+        : theme === Theme.Dark
+          ? ['#020617', '#020617']
+          : ['#ffffff', '#ffffff'];
+    document
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((meta, index) => meta.setAttribute('content', themeColors[index]));
   }
   return resolvedTheme;
 }

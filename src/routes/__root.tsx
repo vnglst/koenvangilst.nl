@@ -117,20 +117,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
               document.documentElement.classList.toggle('dark', isDark);
               document.documentElement.classList.toggle('light', preferredTheme === 'light');
               document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', preferredTheme === 'light' ? 'light only' : preferredTheme === 'dark' ? 'dark' : 'light dark');
-              const themeColorMetas = document.querySelectorAll('meta[name="theme-color"]');
-              if (themeColorMetas.length === 2) {
-                const [lightMeta, darkMeta] = themeColorMetas;
-                if (preferredTheme === 'light') {
-                  lightMeta.setAttribute('content', '#ffffff');
-                  lightMeta.setAttribute('media', 'all');
-                  darkMeta.setAttribute('content', '#ffffff');
-                  darkMeta.setAttribute('media', 'not all');
-                } else if (preferredTheme === 'dark') {
-                  lightMeta.setAttribute('content', '#020617');
-                  lightMeta.setAttribute('media', 'not all');
-                  darkMeta.setAttribute('content', '#020617');
-                  darkMeta.setAttribute('media', 'all');
-                }
+              if (preferredTheme !== 'system') {
+                const color = isDark ? '#020617' : '#ffffff';
+                document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute('content', color));
               }
             `
           }}
