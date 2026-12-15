@@ -105,3 +105,38 @@ test('color-scheme and system dark mode work before or without JavaScript', asyn
     await context.close();
   }
 });
+
+test('syntax highlighting follows the effective theme without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/articles/programming-typescript-reading-notes');
+
+    const tokens = page.locator('.token.comment, .token.punctuation');
+    await expect(page.locator('.token.comment').first()).toBeAttached();
+    await expect(page.locator('.token.punctuation').first()).toBeAttached();
+    const colors = () =>
+      tokens.evaluateAll((elements) =>
+        ['comment', 'punctuation'].map(
+          (type) => getComputedStyle(elements.find((element) => element.classList.contains(type))!).color
+        )
+      );
+
+    const systemDark = await colors();
+    await page.emulateMedia({ colorScheme: 'light' });
+    const systemLight = await colors();
+    expect(systemDark[0]).not.toBe(systemLight[0]);
+    expect(systemDark[1]).not.toBe(systemLight[1]);
+
+    await page.evaluate(() => document.documentElement.classList.add('dark'));
+    expect(await colors()).toEqual(systemDark);
+    await page.evaluate(() => {
+      document.documentElement.classList.replace('dark', 'light');
+    });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    expect(await colors()).toEqual(systemLight);
+  } finally {
+    await context.close();
+  }
+});
