@@ -118,7 +118,7 @@ Per-post custom React components live in `content/[slug]/` (e.g. `GrowingVines.t
 - **RSS Feed**: Automatically generated from blog posts
 - **Sitemap**: Dynamic sitemap including all content
 - **Photography Portfolio**: Image gallery with EXIF data and optimized responsive images, generated from Zipline originals and served from the website's local photo mirror
-- **Dark Mode**: Follows the system preference by default. The theme button switches between light and dark, with the choice persisted in localStorage. System mode responds to operating system preference changes.
+- **Dark Mode**: Follows the system preference by default and declares `color-scheme: light dark` (`light only` when light mode is explicitly selected) for native browser and Safari Adaptive Dark Mode compatibility. The theme button switches between light and dark, with the choice persisted in localStorage. System mode responds to operating system preference changes.
 - **Reading Time**: Calculated for each blog post
 - **Tag System**: Categorized content with slug-based URLs
 - **SEO Optimized**: Meta tags, Open Graph, and structured data

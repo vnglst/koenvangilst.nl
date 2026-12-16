@@ -93,7 +93,29 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className="h-full min-w-[320px] font-sans">
       <head>
-        <meta name="theme-color" content="#020617" suppressHydrationWarning />
+        <meta name="color-scheme" content="light dark" suppressHydrationWarning />
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" suppressHydrationWarning />
+        <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" suppressHydrationWarning />
+        {/* Inline theme detection to prevent FOUC and a wrongly sampled Safari toolbar color; runs in <head> before first paint */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              let preferredTheme = 'system';
+              try {
+                const stored = localStorage.getItem('theme');
+                if (stored === 'light' || stored === 'dark') preferredTheme = stored;
+              } catch {}
+              const isDark = preferredTheme === 'dark' || (preferredTheme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+              document.documentElement.classList.toggle('dark', isDark);
+              document.documentElement.classList.toggle('light', preferredTheme === 'light');
+              document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', preferredTheme === 'light' ? 'light only' : preferredTheme === 'dark' ? 'dark' : 'light dark');
+              if (preferredTheme !== 'system') {
+                const color = isDark ? '#020617' : '#ffffff';
+                document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute('content', color));
+              }
+            `
+          }}
+        />
         <HeadContent />
       </head>
       <body className="antialiased">
@@ -102,18 +124,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <a href="#content" className="skip-link">
           Skip to main content
         </a>
-        {/* Inline theme detection to prevent FOUC - defaults to the system preference */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              let preferredTheme = 'system';
-              try { preferredTheme = localStorage.getItem('theme') || 'system'; } catch {}
-              const isDark = preferredTheme === 'dark' || (preferredTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-              document.documentElement.classList.toggle('dark', isDark);
-
-            `
-          }}
-        />
         {/* Auto-reload on dynamic import failures (e.g. stale chunk after redeploy) */}
         <script
           dangerouslySetInnerHTML={{

@@ -8,6 +8,12 @@
   @apply text-gray-700 dark:text-gray-300;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) :is(.token.comment, .token.prolog, .token.doctype, .token.cdata, .token.punctuation) {
+    @apply text-gray-300;
+  }
+}
+
 .token.property,
 .token.tag,
 .token.boolean,
