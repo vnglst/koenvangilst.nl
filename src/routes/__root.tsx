@@ -96,15 +96,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <meta name="color-scheme" content="light dark" suppressHydrationWarning />
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" suppressHydrationWarning />
         <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" suppressHydrationWarning />
-        <HeadContent />
-      </head>
-      <body className="antialiased">
-        <NavigationProgress />
-        {/* Skip to main content for keyboard/screen reader users */}
-        <a href="#content" className="skip-link">
-          Skip to main content
-        </a>
-        {/* Inline theme detection to prevent FOUC - defaults to the system preference */}
+        {/* Inline theme detection to prevent FOUC and a wrongly sampled Safari toolbar color; runs in <head> before first paint */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -124,6 +116,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             `
           }}
         />
+        <HeadContent />
+      </head>
+      <body className="antialiased">
+        <NavigationProgress />
+        {/* Skip to main content for keyboard/screen reader users */}
+        <a href="#content" className="skip-link">
+          Skip to main content
+        </a>
         {/* Auto-reload on dynamic import failures (e.g. stale chunk after redeploy) */}
         <script
           dangerouslySetInnerHTML={{
