@@ -19,3 +19,4 @@ Read [README.md](README.md) in full before the first change in a task. Keep AI i
 - Format only changed files; `npm run format` rewrites the repository.
 - For Playwright, explicitly set `BASE_URL` to a fresh production preview; otherwise its config can start a dev server. Use the Docker suite for Nginx and container behavior.
 - After website behavior or visual changes, leave a preview running when possible and provide direct page links. Commit, push, or deploy when requested.
+- For a commit-and-push request, stop once the push succeeds. Start, monitor, or verify a deployment only when the user asks for it.

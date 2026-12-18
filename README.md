@@ -124,6 +124,12 @@ Per-post custom React components live in `content/[slug]/` (e.g. `GrowingVines.t
 - **SEO Optimized**: Meta tags, Open Graph, and structured data
 - **LLM Honeypot**: Tracks when AI models access site content via `/llm-context`
 
+### Black status bar in Safari on iPhone
+
+With Safari's Adaptive Dark Mode enabled for `koenvangilst.nl`, the status bar behind the clock and Wi-Fi icons can stay black while the site is in light mode. Turning off Adaptive Dark Mode for this website resolved the issue on the affected iPhone. Open Safari's page menu on `koenvangilst.nl`, select **Adaptive Dark Mode**, and disable it for this website. [Apple's Safari settings guide](https://support.apple.com/en-al/guide/iphone/iphb3100d149/ios)
+
+Playwright can verify the page's background color in WebKit. Verify the native status bar on an iPhone by comparing the same page with Adaptive Dark Mode enabled and disabled.
+
 ### Design reference
 
 Use `/design-system` for the live component reference and [docs/design-system.md](docs/design-system.md) for the few implementation decisions that are not apparent from the components and styles.
