@@ -7,17 +7,12 @@ export function ThemeToggleText() {
   const theme = useTheme((state) => state.theme);
   const resolvedTheme = useTheme((state) => state.resolvedTheme);
   const setTheme = useTheme((state) => state.setTheme);
-  const syncTheme = useTheme((state) => state.syncTheme);
   const nextTheme = resolvedTheme === Theme.Light ? Theme.Dark : Theme.Light;
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    syncTheme();
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    media.addEventListener('change', syncTheme);
-    return () => media.removeEventListener('change', syncTheme);
-  }, [syncTheme]);
+  }, []);
 
   function handleClick() {
     setTheme(nextTheme);

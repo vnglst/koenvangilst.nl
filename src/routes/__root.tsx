@@ -12,6 +12,7 @@ import { Heading } from '#/components/content/Heading';
 import { Link } from '#/components/ui/Link';
 import { NotFoundPage } from '#/components/content/NotFoundPage';
 import { createFallbackOgImage } from '#/lib/og-image.mjs';
+import { useTheme } from '#/components/theme/theme.store';
 
 interface MyRouterContext {
   queryClient: QueryClient;
@@ -24,7 +25,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
       { title: 'Koen van Gilst - Principal Engineer' },
       {
         name: 'description',
@@ -90,13 +91,23 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const syncTheme = useTheme((state) => state.syncTheme);
+
+  useEffect(() => {
+    // Update the metadata after React has attached to the server-rendered tags.
+    syncTheme();
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    media.addEventListener('change', syncTheme);
+    return () => media.removeEventListener('change', syncTheme);
+  }, [syncTheme]);
+
   return (
     <html lang="en" suppressHydrationWarning className="h-full min-w-[320px] font-sans">
       <head>
         <meta name="color-scheme" content="light dark" suppressHydrationWarning />
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" suppressHydrationWarning />
         <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" suppressHydrationWarning />
-        {/* Inline theme detection to prevent FOUC and a wrongly sampled Safari toolbar color; runs in <head> before first paint */}
+        {/* Inline theme detection to apply the saved theme before first paint */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -108,17 +119,13 @@ function RootDocument({ children }: { children: React.ReactNode }) {
               const isDark = preferredTheme === 'dark' || (preferredTheme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
               document.documentElement.classList.toggle('dark', isDark);
               document.documentElement.classList.toggle('light', preferredTheme === 'light');
-              document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', preferredTheme === 'light' ? 'light only' : preferredTheme === 'dark' ? 'dark' : 'light dark');
-              if (preferredTheme !== 'system') {
-                const color = isDark ? '#020617' : '#ffffff';
-                document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute('content', color));
-              }
             `
           }}
         />
         <HeadContent />
       </head>
       <body className="antialiased">
+        <div className="status-bar-background" aria-hidden="true" />
         <NavigationProgress />
         {/* Skip to main content for keyboard/screen reader users */}
         <a href="#content" className="skip-link">
@@ -143,7 +150,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             `
           }}
         />
-        <div className="flex min-h-screen flex-col">{children}</div>
+        <div className="document-content flex min-h-screen flex-col">{children}</div>
         <Tracking />
         <Scripts />
       </body>

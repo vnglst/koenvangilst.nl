@@ -71,7 +71,6 @@ function Elsewhere() {
             </li>
           ))}
         </ul>
-        <p className="elsewhere-note">New articles and photos, in any feed reader.</p>
       </section>
     </Container>
   );
