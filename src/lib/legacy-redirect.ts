@@ -40,7 +40,7 @@ export function getLegacyRedirect(pathname: string, search = ''): Redirect | und
 
   const section = /^\/(blog|labs|snippets|clients|portfolio|projects)(?:\/(.*))?$/.exec(pathname);
   if (!section) return undefined;
-  const slug = section[2]?.replace(/\/$/, '');
+  const slug = section[2] ? section[2].replace(/\/$/, '') : '';
   if (slug) return permanent(destination(slug));
   return permanent(['portfolio', 'projects'].includes(section[1]) ? '/lab' : '/articles');
 }
